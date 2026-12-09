@@ -33,18 +33,32 @@ Investigate why large vision-language models (VLMs) hallucinate objects that are
 | `pair1/phase2_llava_human.ipynb` | Phase II, **without GenAI**: attention maps and occlusion saliency on 76 POPE examples (correct yes, hallucinations, correct no on high co-occurrence), plus a trigger-removal check |
 | `pair2/` | Pair 2 (Fabian Spann, Ronald Pohl) |
 | `pair2/Phase1_Pair2_Without.ipynb` | Phase I, **without GenAI**: stratified POPE sample, error types, calibration, per-object analysis, frequency vs. co-occurrence regression |
-| `pair2/` (Phase II notebook) | Phase II, **with GenAI** (added by Pair 2) |
+| `pair2/Phase2_Pair2_WithAI.ipynb` | Phase II, **with GenAI**: attention, hidden-state (PCA, cosine similarity) and occlusion analysis of hallucinations (FP) vs. correct answers (TP/TN), with statistical tests |
 | `ai-interactions/` | Records of our interactions with GenAI (Phase I: Pair 1; Phase II: Pair 2) |
+| `ai_reflection_finalsubmission.md` | Phase II reflection on working with GenAI |
 | `ai_reflection_midpoint.md` | Phase I reflection on working with GenAI |
 | `team-info.json`, `workload.json` | Course metadata |
 
-## How to run
+## How to run our notebooks
 
-Both Pair 1 notebooks run on a free Google Colab T4 GPU (**Runtime → Change runtime type → T4 GPU**), then **Run all**.
+All notebooks run on a free Google Colab T4 GPU (**Runtime → Change runtime type → T4 GPU**), then **Run all**.
+
+### Pair 1
 
 **Phase I (`pair1/phase1_llava_pope.ipynb`)**
 1. Optional: set `N_IMAGES = 10` for a quick test run, then set it back to `None`.
 2. Run all cells. Results are checkpointed to Google Drive. A full run takes about 1 hour.
 
+**Phase II (`pair1/phase2_llava_human.ipynb`)**
+Needs `pair1/outputs/pope_llava_results.csv` from Phase I to pick the example groups. A full run takes about 41 minutes.
 
-**Phase II (`pair1/phase2_llava_human.ipynb`)**: needs `pair1/outputs/pope_llava_results.csv` from Phase I to pick the example groups. A full run takes about 41 minutes.
+### Pair 2
+
+**Phase I (`pair2/Phase1_Pair2_Without.ipynb`)**
+Runs on its own, and no files need to be prepared: the model, the POPE data and the COCO annotations are downloaded automatically.
+Results and plots are saved only on Colab's local disk (`llava_halluc_cache/`), so they are lost when the runtime ends or restarts. To keep them, mount Google Drive and point `WORKDIR` to a Drive folder, or download the folder before closing the session.
+
+**Phase II (`pair2/Phase2_Pair2_WithAI.ipynb`)**
+Runs on its own and does not need any output from Phase I. It repeats the POPE scoring, so no files have to be prepared in advance. Everything is downloaded automatically.
+Outputs are written to `phase2_outputs/` on Colab's local disk (same caveat as above: mount Drive or download before the session ends).
+The first run takes longer because the model weights (~14 GB) have to be downloaded and quantized. Expect roughly 20-60 minutes depending on how much is already cached.
