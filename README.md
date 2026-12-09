@@ -68,3 +68,8 @@ Results and plots are saved only on Colab's local disk (`llava_halluc_cache/`), 
 Runs on its own and does not need any output from Phase I. It repeats the POPE scoring, so no files have to be prepared in advance. Everything is downloaded automatically.
 Outputs are written to `phase2_outputs/` on Colab's local disk (same caveat as above: mount Drive or download before the session ends).
 The first run takes longer because the model weights (~14 GB) have to be downloaded and quantized. Expect roughly 20-60 minutes depending on how much is already cached.
+
+
+
+Final Video around 10mins:
+https://drive.google.com/file/d/1Xly_T-9Zo8CDbAEjbyJJN8AkDZtv_cAE/view?usp=drive_link
