@@ -27,14 +27,24 @@ Investigate why large vision-language models (VLMs) hallucinate objects that are
 ## Repository structure
 | Path | Content |
 | --- | --- |
-| `pair1/` | Pair 1 (Muhammad Ejaz Habib Dar, Muhammad Abdullah). Phase I with GenAI: `phase1_llava_pope.ipynb` (POPE probing, co-occurrence, confidence, image map, captions) |
-| `pair1/outputs/` | Results of the full run: `summary.json`, per-question results, interactive (HTML) and static (PNG) figures |
-| `pair2/` | Pair 2 (Fabian Spann, Ronald Pohl). Phase I without GenAI: `Phase1_Pair2_Without.ipynb` (3,000-question stratified POPE sample, error types, calibration, per-object analysis, frequency vs. co-occurrence regression) |
-| `ai-interactions/` | Records of our interactions with GenAI |
+| `pair1/` | Pair 1 (Muhammad Ejaz Habib Dar, Muhammad Abdullah) |
+| `pair1/phase1_llava_pope.ipynb` | Phase I, **with GenAI**: POPE probing, co-occurrence, confidence, image map, captions |
+| `pair1/outputs/` | Phase I results: `summary.json`, per-question results, interactive (HTML) and static (PNG) figures |
+| `pair1/phase2_llava_human.ipynb` | Phase II, **without GenAI**: attention maps and occlusion saliency on 76 POPE examples (correct yes, hallucinations, correct no on high co-occurrence), plus a trigger-removal check |
+| `pair2/` | Pair 2 (Fabian Spann, Ronald Pohl) |
+| `pair2/Phase1_Pair2_Without.ipynb` | Phase I, **without GenAI**: stratified POPE sample, error types, calibration, per-object analysis, frequency vs. co-occurrence regression |
+| `pair2/` (Phase II notebook) | Phase II, **with GenAI** (added by Pair 2) |
+| `ai-interactions/` | Records of our interactions with GenAI (Phase I: Pair 1; Phase II: Pair 2) |
 | `ai_reflection_midpoint.md` | Phase I reflection on working with GenAI |
 | `team-info.json`, `workload.json` | Course metadata |
 
-## How to run (Phase I, AI pair)
-1. Open `pair1/phase1_llava_pope.ipynb` in Google Colab and choose **Runtime → Change runtime type → T4 GPU**.
-2. Optional: set `N_IMAGES = 10` for a quick test run, then set it back to `None`.
-3. Run all cells. Results are checkpointed to Google Drive. A full run takes about 1 hour.
+## How to run
+
+Both Pair 1 notebooks run on a free Google Colab T4 GPU (**Runtime → Change runtime type → T4 GPU**), then **Run all**.
+
+**Phase I (`pair1/phase1_llava_pope.ipynb`)**
+1. Optional: set `N_IMAGES = 10` for a quick test run, then set it back to `None`.
+2. Run all cells. Results are checkpointed to Google Drive. A full run takes about 1 hour.
+
+
+**Phase II (`pair1/phase2_llava_human.ipynb`)**: needs `pair1/outputs/pope_llava_results.csv` from Phase I to pick the example groups. A full run takes about 41 minutes.
