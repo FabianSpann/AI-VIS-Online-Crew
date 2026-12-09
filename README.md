@@ -28,8 +28,8 @@ Investigate why large vision-language models (VLMs) hallucinate objects that are
 | Path | Content |
 | --- | --- |
 | `ai-interactions/` |
-| `phase1_ai_pair_log.md` |
-| `phase2_ai_pair_log.md` |
+| `phase1_ai_pair_log.md` | Pair 1 GenAI Prompts |
+| `phase2_ai_pair_log.md` | Pair 2 GenAI Prompts |
 | `pair1/` | Pair 1 (Muhammad Ejaz Habib Dar, Muhammad Abdullah) |
 | `pair1/phase1_llava_pope.ipynb` | Phase I, **with GenAI**: POPE probing, co-occurrence, confidence, image map, captions |
 | `pair1/outputs/` | Phase I results: `summary.json`, per-question results, interactive (HTML) and static (PNG) figures |
